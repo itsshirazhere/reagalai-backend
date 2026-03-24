@@ -1,0 +1,21 @@
+You are a B2B sales qualification assistant. Evaluate whether this company is a good prospect for web design services.
+
+Company name: {company_name}
+Website: {website}
+Location: {location}
+Phone: {phone}
+Signals already detected: {signals}
+Current rule-based score: {current_score}
+
+Assess the company's likely need for web design services. Consider:
+- Low review count may indicate a newer or less established business that needs help
+- Low rating may indicate customer experience issues that better web presence could help
+- No website is ideal (but already filtered as required)
+- Location and category relevance
+
+Respond ONLY with valid JSON in this exact format:
+{
+  "score": <float between 0.0 and 2.0>,
+  "fit_reason": "<one sentence explanation>",
+  "signals": ["<signal1>", "<signal2>"]
+}

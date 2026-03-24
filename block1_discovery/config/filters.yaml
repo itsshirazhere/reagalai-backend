@@ -1,0 +1,42 @@
+filters:
+  # NOTE: When a project profile is active, these rules are replaced by
+  # profile-driven rules from container.py (_build_profile_filters).
+  # These defaults only apply for profileless runs.
+
+  - name: has_website
+    field: website
+    operator: exists
+    required: false   # NEVER hard-drop — profile decides the stance on websites
+    bonus: 0.1
+
+  - name: minimum_reviews
+    field: review_count
+    operator: gte
+    value: 2
+    required: false
+    penalty: 0.1
+
+  - name: low_rating_signal
+    field: rating
+    operator: lte
+    value: 3.5
+    required: false
+    bonus: 0.3
+
+  - name: exclude_chains
+    field: company_name
+    operator: not_contains_any
+    value: ["McDonald", "Subway", "Starbucks", "Costa", "Greggs", "KFC", "Pizza Hut", "Domino"]
+    required: true
+
+  - name: high_review_count
+    field: review_count
+    operator: gte
+    value: 50
+    required: false
+    bonus: 0.1
+
+ai_scoring:
+  enabled: true
+  model: "ollama/llama3.1"
+  prompt_template: config/prompts/scorer.txt

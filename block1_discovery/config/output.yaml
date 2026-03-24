@@ -1,0 +1,12 @@
+format: csv              # csv | json
+output_path: ./output/leads.csv
+include_raw_data: false
+include_fields:
+  - company_name
+  - website
+  - phone
+  - location
+  - signals
+  - score
+  - fit_reason
+  - collected_at

@@ -1,0 +1,29 @@
+source: osm
+enabled: false  # set to true to use OpenStreetMap (free, no API key needed)
+
+query:
+  category: "web design"   # keyword matched against name / office type / description
+  location: "Manchester, UK"
+  max_results: 50
+
+# Standard fields → NormalisedRecord named attributes.
+# All other fields are preserved automatically in raw_data.
+field_mapping:
+  company_name: name
+  website:      website
+  phone:        phone
+  location:     address
+
+# Fields preserved automatically in raw_data:
+#   email, facebook, instagram, twitter, linkedin,
+#   postcode, city, country, office_type, shop_type, amenity_type,
+#   description, opening_hours, start_date,
+#   companies_house_ref, wikidata, wikipedia, brand, operator,
+#   lat, lng, osm_id, osm_type
+
+rate_limit:
+  requests_per_minute: 5    # Nominatim TOS: be conservative (1 req/s)
+  delay_min_seconds: 1.0
+  delay_max_seconds: 2.5
+  batch_size: 0
+  cooldown_after_batch_seconds: 0

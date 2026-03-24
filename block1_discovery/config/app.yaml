@@ -1,0 +1,15 @@
+app:
+  name: block1_discovery
+  version: "0.1.0"
+
+database:
+  url: "${DATABASE_URL}"  # overridden by .env — sqlite:/// for dev, postgresql:// for prod
+
+ai:
+  provider: ollama
+  base_url: "${OLLAMA_BASE_URL}"
+  default_model: "ollama/llama3.1"
+
+logging:
+  level: "${LOG_LEVEL}"
+  format: json  # json | console

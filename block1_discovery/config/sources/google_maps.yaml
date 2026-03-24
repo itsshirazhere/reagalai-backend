@@ -1,0 +1,32 @@
+source: google_maps
+enabled: true
+client: stealth_http  # stealth_http | playwright
+
+query:
+  category: "web design agency"
+  location: "Manchester, UK"
+  radius_meters: 20000
+  max_results: 50
+
+# Standard fields → NormalisedRecord named attributes.
+# All other fields are preserved automatically in raw_data (no config needed).
+field_mapping:
+  company_name:  name
+  website:       website
+  phone:         formatted_phone_number
+  location:      formatted_address
+  rating:        rating
+  review_count:  user_ratings_total
+
+# Fields preserved automatically in raw_data:
+#   place_id, google_maps_url, international_phone_number,
+#   business_status, business_types, vicinity, plus_code,
+#   open_now, business_hours, price_level, description,
+#   lat, lng, postcode, city, country, country_code, region
+
+rate_limit:
+  requests_per_minute: 10
+  delay_min_seconds: 0.5
+  delay_max_seconds: 1.5
+  batch_size: 0
+  cooldown_after_batch_seconds: 0
